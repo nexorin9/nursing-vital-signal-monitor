@@ -1,0 +1,65 @@
+# 护理预警哨兵 - 告警规则配置
+# 用于配置多指标告警规则，支持阈值规则、持续时间规则、变化率规则
+
+rules:
+  # 规则1: 体温过高
+  # 描述: 体温超过38.5°C且持续2小时以上
+  - id: rule_1
+    name: 体温过高
+    description: 体温超过38.5°C且持续2小时以上
+    type: duration
+    indicator: temperature
+    operator: ">"
+    threshold: 38.5
+    duration_hours: 2
+    severity: high
+
+  # 规则2: 脉搏过速
+  # 描述: 脉搏超过120次/分且持续1小时以上
+  - id: rule_2
+    name: 脉搏过速
+    description: 脉搏超过120次/分且持续1小时以上
+    type: duration
+    indicator: pulse
+    operator: ">"
+    threshold: 120
+    duration_hours: 1
+    severity: high
+
+  # 规则3: 舒张压异常
+  # 描述: 舒张压超过100mmHg或低于60mmHg
+  - id: rule_3
+    name: 舒张压异常
+    description: 舒张压超过100mmHg或低于60mmHg
+    type: threshold
+    indicator: bp_dia
+    operator: "or"
+    conditions:
+      - operator: ">"
+        threshold: 100
+      - operator: "<"
+        threshold: 60
+    severity: medium
+
+  # 规则4: 出入量负平衡
+  # 描述: 24小时出入量负平衡超过1000ml
+  - id: rule_4
+    name: 出入量负平衡
+    description: 24小时出入量负平衡超过1000ml
+    type: threshold
+    indicator: in_out_balance
+    operator: "<"
+    threshold: -1000
+    severity: medium
+
+  # 规则5: 收缩压急剧下降
+  # 描述: 收缩压在1小时内下降超过20mmHg
+  - id: rule_5
+    name: 收缩压急剧下降
+    description: 收缩压在1小时内下降超过20mmHg
+    type: rate_of_change
+    indicator: bp_sys
+    change: -20
+    direction: decrease
+    time_window_hours: 1
+    severity: high

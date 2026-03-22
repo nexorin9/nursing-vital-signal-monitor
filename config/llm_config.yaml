@@ -1,0 +1,87 @@
+# 护理预警哨兵 - LLM 配置
+# 用于配置 AI 观察日志生成相关的模型参数
+
+# 模型配置
+model:
+  # 模型名称，支持 OpenAI GPT 系列、Anthropic Claude 系列等
+  # 推荐: gpt-4o-mini (性价比高), gpt-4o (效果更好), claude-3-5-sonnet
+  name: gpt-4o-mini
+
+  # API 基础 URL（可选，用于代理或兼容端点）
+  # base_url: https://api.openai.com/v1
+
+  # 最大生成 tokens 数
+  max_tokens: 2000
+
+  # 生成温度 (0.0-2.0)
+  # 较低的值使输出更确定性强，较高的值使输出更有创造性
+  temperature: 0.7
+
+  # Top-p 采样参数 (0.0-1.0)
+  # 与 temperature 配合使用，建议只设置其中一个
+  # top_p: 1.0
+
+  # 停止序列（可选）
+  # stop_sequences: []
+
+# 系统提示词配置
+system_prompt:
+  # 角色设定
+  role: "你是一名资深ICU护士，拥有20年临床护理经验。你擅长观察患者的生命体征变化，能够准确判断患者的病情走势，并生成专业、细致的第一人称护理观察日志。"
+
+  # 输出格式要求
+  format_requirements:
+    - 使用第一人称叙述
+    - 包含具体的时间、患者状态描述
+    - 突出异常的指标和变化趋势
+    - 提出针对性的护理观察建议
+    - 语言专业但易懂
+
+# 用户提示词模板配置
+user_prompt_template:
+  # 提示包含患者信息
+  include_patient_info: true
+
+  # 提示包含告警详情
+  include_alert_details: true
+
+  # 提示包含异常指标趋势
+  include_anomaly_trends: true
+
+  # 生成建议的数量
+  max_suggestions: 5
+
+# Mock 模式配置
+mock:
+  # 是否启用 Mock 模式（不调用真实 API）
+  enabled: false
+
+  # Mock 模式下使用的模板
+  template: |
+    【护理观察日志】
+
+    患者当前状态：生命体征基本平稳，但仍需密切观察。
+
+    主要异常：
+    - 体温偏高，需持续监测
+    - 脉搏偏快，注意心率变化
+
+    护理建议：
+    1. 每小时测量体温一次
+    2. 持续心电监护
+    3. 记录24小时出入量
+    4. 如有异常立即通知医生
+
+# API 重试配置
+retry:
+  # 最大重试次数
+  max_retries: 3
+
+  # 初始重试间隔（秒）
+  initial_delay: 1
+
+  # 最大重试间隔（秒）
+  max_delay: 30
+
+  # 指数退避因子
+  backoff_factor: 2

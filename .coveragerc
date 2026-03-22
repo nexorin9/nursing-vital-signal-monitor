@@ -1,0 +1,70 @@
+[run]
+# coverage.py 配置文件
+
+# 源码目录
+source = src
+
+# 包含的模块
+include =
+    src/*.py
+
+# 排除的模块
+omit =
+    src/__init__.py
+    src/main.py
+    src/logger.py
+
+# 数据文件
+data_file = .coverage
+
+# 并行模式
+parallel = true
+
+[report]
+# 报告选项
+
+# 精度
+precision = 2
+
+# 显示覆盖率的最小阈值
+skip_covered = False
+
+# 排除的模块（详细报告）
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise AssertionError
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    ^\s*pass$
+    ^\s*...$
+    ^\s*#.*$
+
+# 排除的文件
+exclude_files =
+    src/__pycache__
+    src/*.pyc
+    .pytest_cache
+    setup.py
+
+# 每个文件的最小覆盖率高阈值（用于 CI 检查）
+partial_allowance = 50
+
+# 忽略错误
+ignore_errors = True
+
+[html]
+# HTML 报告配置
+
+# 输出目录
+directory = htmlcov
+
+# 标题
+title = Nursing Vital Signal Monitor Coverage Report
+
+[xml]
+# XML 报告配置（用于 CI）
+
+# 输出文件
+output = coverage.xml
